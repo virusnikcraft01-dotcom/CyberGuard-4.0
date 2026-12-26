@@ -1,0 +1,185 @@
+{
+  "schema": "clamp-pe32-x86-v1",
+  "model_revision": "ML-R2",
+  "features": [
+    "NumberOfSections",
+    "SizeOfOptionalHeader",
+    "Characteristics",
+    "MajorLinkerVersion",
+    "MinorLinkerVersion",
+    "SizeOfCode",
+    "SizeOfInitializedData",
+    "SizeOfUninitializedData",
+    "BaseOfCode",
+    "SectionAlignment",
+    "FileAlignment",
+    "MajorOperatingSystemVersion",
+    "MinorOperatingSystemVersion",
+    "MajorImageVersion",
+    "MinorImageVersion",
+    "MajorSubsystemVersion",
+    "MinorSubsystemVersion",
+    "SizeOfImage",
+    "SizeOfHeaders",
+    "Subsystem",
+    "DllCharacteristics",
+    "NumberOfRvaAndSizes"
+  ],
+  "source": "ClaMP Raw-5184 + Windows Malware Detection Dataset (Yousuf, 2023)",
+  "source_sha256": "3f63b88f9d9563394ece5c28bf90fffede46f241dac0d30e0228bb78febaff37",
+  "reference_sets": [
+    {
+      "filename": "ClaMP_Raw-5184.csv",
+      "sha256": "3f63b88f9d9563394ece5c28bf90fffede46f241dac0d30e0228bb78febaff37",
+      "name": "ClaMP"
+    },
+    {
+      "filename": "PE_Header_CyberGuard.csv",
+      "sha256": "71f3904f93b0b7ff524fea453fdd42d08c339e7706e79f07d92a7462d2601998",
+      "name": "Yousuf (преобразованный CSV)"
+    }
+  ],
+  "seed": 2026,
+  "stats": {
+    "ClaMP": {
+      "original_rows": 5184,
+      "original_labels": {
+        "1": 2683,
+        "0": 2501
+      },
+      "valid_PE32_x86": 5172,
+      "invalid_or_unsupported": 12,
+      "conflicting_rows": 4,
+      "duplicate_rows": 1282,
+      "float32_conflicting_rows": 0,
+      "float32_removed_rows": 0,
+      "clean_rows": 3886,
+      "clean_labels": {
+        "0": 2256,
+        "1": 1630
+      }
+    },
+    "Yousuf": {
+      "total": 29807,
+      "unsupported": 670,
+      "invalid": 0,
+      "conflicting": 113,
+      "duplicates": 12749,
+      "overlap": 33,
+      "evaluated": 16242,
+      "benign": 1189,
+      "malicious": 15053,
+      "input_sha256": "71f3904f93b0b7ff524fea453fdd42d08c339e7706e79f07d92a7462d2601998",
+      "reference_sha256": "3f63b88f9d9563394ece5c28bf90fffede46f241dac0d30e0228bb78febaff37",
+      "dataset": "PE_Header_CyberGuard.csv"
+    }
+  },
+  "split": {
+    "train": {
+      "n": 12076,
+      "labels": {
+        "0": 2066,
+        "1": 10010
+      },
+      "sources": {
+        "ClaMP": {
+          "0": 1353,
+          "1": 978
+        },
+        "Yousuf": {
+          "0": 713,
+          "1": 9032
+        }
+      }
+    },
+    "validation": {
+      "n": 4025,
+      "labels": {
+        "0": 689,
+        "1": 3336
+      },
+      "sources": {
+        "ClaMP": {
+          "0": 451,
+          "1": 326
+        },
+        "Yousuf": {
+          "0": 238,
+          "1": 3010
+        }
+      }
+    },
+    "test": {
+      "n": 4027,
+      "labels": {
+        "0": 690,
+        "1": 3337
+      },
+      "sources": {
+        "ClaMP": {
+          "0": 452,
+          "1": 326
+        },
+        "Yousuf": {
+          "0": 238,
+          "1": 3011
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "LightGBM": 0.57,
+    "XGBoost": 0.55,
+    "Ансамбль ML": 0.56
+  },
+  "validation_metrics": {
+    "LightGBM": {
+      "fpr": [
+        0.04656319290465632,
+        0.09663865546218488
+      ],
+      "recall": [
+        0.950920245398773,
+        0.9365448504983389
+      ],
+      "target_met": true
+    },
+    "XGBoost": {
+      "fpr": [
+        0.050997782705099776,
+        0.09243697478991597
+      ],
+      "recall": [
+        0.9539877300613497,
+        0.9302325581395349
+      ],
+      "target_met": true
+    },
+    "Ансамбль ML": {
+      "fpr": [
+        0.04656319290465632,
+        0.09663865546218488
+      ],
+      "recall": [
+        0.9539877300613497,
+        0.9348837209302325
+      ],
+      "target_met": true
+    }
+  },
+  "xgb_trees": 407,
+  "lightgbm_trees": 214,
+  "versions": {
+    "python": "3.12.16",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.5.0",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "files": {
+    "lightgbm.txt": "b50ed1c6a007dc64d4a223cdcd63d02208c377bcc4d47415636ca572247da6d2",
+    "xgboost.json": "948c4298b5065a49d7bc2af2ff8b72564dfa560cbf1353008cea19d7d9c2b82c"
+  },
+  "limits": "Both sources have been used for training in R2; the held-out split is not a third independent corpus. The prior R1 external test remains valid. Numerical header ML only. Test split not used in fitting or threshold selection; exact vector overlap excluded, family/time independence not established."
+}

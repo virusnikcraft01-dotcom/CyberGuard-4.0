@@ -1,0 +1,10 @@
+CyberGuard 1.0 — ML-R3 candidate (research only)
+
+32 numerical PE32 x86 header features compared to the same estimator using 22 features.
+Model: sklearn HistGradientBoostingClassifier, 250 iterations; fixed parameters and balanced source/class training weights. Thresholds selected using only ClaMP and Yousuf validation data (0.52 and 0.53). Previous train/validation/test assignment preserved at the 22-feature vector level. Exact old holdout set equality verified, 4027 samples. No fitting on Moreira. Its 943 records were already evaluated for ML-R2 and are a development comparison, not a new independent test.
+
+External development F1 (22 -> 32): 63.75% -> 80.40%; FPR 44.65% -> 19.19%; ROC AUC 0.72433 -> 0.85253. ML-R2 ensemble on same 943: F1 65.40%; FPR 37.98%; AUC 0.75331 (GUI result). 32-feature candidate does not retain LightGBM/XGBoost, and is not integrated into the application yet.
+
+candidate.json: native numeric tree representation, fixed model and threshold, no pickle or executable samples; checked against sklearn on 4027 held-out rows. metrics.csv/json: actual experimental results. study.py: reproducibility script intended for the existing project workspace; expects cg_mixed_update, cyberguard_release, upload/PE_Header.csv and upload/Ransomware_headers(1).csv. Requires numpy, pandas, scikit-learn; see the project for existing auxiliary modules. It uses no executable samples and never reconstructs them.
+
+Before integration, validate on a fresh cohort, exclude duplicate vectors and all prior-source overlaps. Candidate is frozen. Do not select thresholds/fit on that new test set. Same-source fresh families are not a fully independent source. All metrics are for numerical ML classification only, not for the hybrid system.
